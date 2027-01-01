@@ -1,0 +1,12 @@
+# One entry per RSS or Atom feed. Edit this list to choose what you see.
+# category is optional.
+sources:
+  - name: Go blog
+    url: https://go.dev/blog/feed.atom
+    category: Languages
+  - name: Martin Fowler Blog
+    url: https://martinfowler.com/feed.atom
+    category: Software Engineering
+  - name: Hacker News (100+ points)
+    url: https://hnrss.org/frontpage?points=100&description=0
+    category: Community

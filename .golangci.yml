@@ -1,0 +1,44 @@
+version: "2"
+
+linters:
+  # errcheck, govet, ineffassign, staticcheck and unused.
+  default: standard
+  enable:
+    # HTTP response bodies must be closed, or connections leak.
+    - bodyclose
+    # Compare and unwrap errors in ways that still work when they are wrapped.
+    - errorlint
+    # Disable global variables
+    - gochecknoglobals
+    # General checks for likely mistakes and needlessly complex code.
+    - gocritic
+    # Prefer current Go features over older patterns.
+    - modernize
+    # HTTP requests need a context, so that timeouts and cancellation apply.
+    - noctx
+    # Prohibit named returns as they are hard to read
+    - nonamedreturns
+    # Keep //nolint comments deliberate, see settings below.
+    - nolintlint
+    # Tests should use helpers such as t.Context() and t.TempDir().
+    - usetesting
+  settings:
+    nolintlint:
+      # Each //nolint must name the linter and say why.
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    presets:
+      # Allows unchecked errors from Close, Fprintf, os.Remove and similar.
+      - std-error-handling
+
+formatters:
+  enable:
+    - gofmt
+    # Also sorts imports, and adds missing or removes unused ones.
+    - goimports
+
+issues:
+  # Report everything. By default, repeated issues are cut off.
+  max-issues-per-linter: 0
+  max-same-issues: 0

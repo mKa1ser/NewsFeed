@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Software news</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 1rem; overflow-wrap: anywhere; }
+    h2 { font-size: 1.1rem; margin-top: 2rem; border-bottom: 1px solid #8886; }
+    ul { list-style: none; padding: 0; }
+    li { margin: .8rem 0; }
+    /* Keeps text direction characters in a title from affecting the link after it. */
+    .title { unicode-bidi: isolate; }
+    /* Long descriptions scroll. */
+    .description { margin: .2rem 0; max-height: 8rem; overflow: auto; }
+    .url { font-size: .85rem; }
+    small { display: block; opacity: .7; }
+  </style>
+</head>
+<body>
+  <h1>Software news</h1>
+  <p><small>Updated {{.Updated.Format "2 January 2006, 15:04"}} UTC</small></p>
+  {{- range .Days}}
+  <h2>{{.Date.Format "Monday, 2 January"}}</h2>
+  <ul>
+    {{- range .Items}}
+    <li>
+      <strong class="title">{{.Title}}</strong>
+      <a class="url" href="{{.Link}}" rel="noreferrer">{{.Link}}</a>
+      {{- with .Description}}
+      <p class="description">{{.}}</p>
+      {{- end}}
+      <small>{{.Source}}{{with .Category}} · {{.}}{{end}}</small>
+    </li>
+    {{- end}}
+  </ul>
+  {{- else}}
+  <p>Nothing new in the last 14 days.</p>
+  {{- end}}
+  {{- with .Failed}}
+  <h2>Sources that could not be loaded</h2>
+  <ul>
+    {{- range .}}
+    <li>{{.}}</li>
+    {{- end}}
+  </ul>
+  {{- end}}
+</body>
+</html>
