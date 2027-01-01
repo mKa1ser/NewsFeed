@@ -1,6 +1,6 @@
 # NewsFeed
 
-Custom news feed, displayed on GitHub Pages (only public for GitHub pages). It collects the RSS and Atom
+Custom news feed, displayed on GitHub Pages (only public for GitHub Pages). It collects the RSS and Atom
 feeds listed in `sources.yaml` and shows the last 14 days on one web page.
 
 ## Intended usage
